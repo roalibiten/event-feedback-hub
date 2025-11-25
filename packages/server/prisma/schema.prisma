@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Event {
+  id        String     @id @default(cuid())
+  name      String
+  type      String
+  date      DateTime
+  feedback  Feedback[]
+  createdAt DateTime   @default(now())
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id])
+  author    String
+  text      String
+  rating    Int
+  createdAt DateTime @default(now())
+}
